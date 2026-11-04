@@ -1,7 +1,7 @@
 # Copilot instructions (agynamix.astro)
 
 ## Big picture
-- Astro 6 static site with **SolidJS islands** (`src/components/*.tsx`) and Astro templates (`.astro`).
+- Astro 7 static site with **SolidJS islands** (`src/components/*.tsx`) and Astro templates (`.astro`).
 - Default locale is **English at `/`**; German content lives under **`/de/`** (`src/pages/de/*`).
 - Production deploy is a **static build served by Nginx** (see `Dockerfile`, `nginx/nginx.conf`, `docker-compose.yml`).
 

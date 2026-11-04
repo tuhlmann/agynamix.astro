@@ -2,7 +2,7 @@
 
 Use Node 24 (see `.nvmrc`) and npm >=9.6.5. With nvm installed, run
 `nvm use`, then `npm ci` to install the locked dependencies. This checkout uses
-Astro 6 as the first checkpoint of the staged Astro upgrade.
+Astro 7 with the supported unified Markdown processor and Prism highlighting.
 
 The Docker build uses Node 24 and `npm ci` as well. Host dependencies and build
 output are excluded from its build context so they cannot overwrite container
