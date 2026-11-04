@@ -13,7 +13,9 @@ export default defineConfig({
   site,
   integrations: [
     solidJs(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !/^\/(?:de\/)?404(?:\/|\.html)?$/.test(new URL(page).pathname),
+    }),
     cookieconsent({
       guiOptions: {
         consentModal: {
