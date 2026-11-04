@@ -1,12 +1,13 @@
 # Copilot instructions (agynamix.astro)
 
 ## Big picture
-- Astro 5 static site with **SolidJS islands** (`src/components/*.tsx`) and Astro templates (`.astro`).
+- Astro 6 static site with **SolidJS islands** (`src/components/*.tsx`) and Astro templates (`.astro`).
 - Default locale is **English at `/`**; German content lives under **`/de/`** (`src/pages/de/*`).
 - Production deploy is a **static build served by Nginx** (see `Dockerfile`, `nginx/nginx.conf`, `docker-compose.yml`).
 
 ## Dev workflows
-- Install: `npm install`
+- Use Node 24 (`nvm use`) and npm >=9.6.5.
+- Install: `npm ci`
 - Dev server: `npm run dev` (Astro)
 - Production build: `npm run build` → outputs `dist/`
 - Preview build: `npm run preview`

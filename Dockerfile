@@ -1,9 +1,9 @@
-FROM node:lts AS build
+FROM node:24 AS build
 WORKDIR /app
 
 # Install dependencies
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 # Copy source and build with custom mode
 COPY . .

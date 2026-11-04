@@ -1,5 +1,13 @@
 # AGYNAMIX Website
 
+Use Node 24 (see `.nvmrc`) and npm >=9.6.5. With nvm installed, run
+`nvm use`, then `npm ci` to install the locked dependencies. This checkout uses
+Astro 6 as the first checkpoint of the staged Astro upgrade.
+
+The Docker build uses Node 24 and `npm ci` as well. Host dependencies and build
+output are excluded from its build context so they cannot overwrite container
+dependencies. The generated static site is served by Nginx.
+
 ## 🚀 Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
@@ -24,7 +32,7 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
+| `npm ci`                  | Installs locked dependencies                     |
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
