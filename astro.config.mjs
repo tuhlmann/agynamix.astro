@@ -5,7 +5,7 @@ import solidJs from "@astrojs/solid-js";
 import sitemap from "@astrojs/sitemap";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
-import cookieconsent from "@jop-software/astro-cookieconsent";
+// import cookieconsent from "@jop-software/astro-cookieconsent";
 
 const site = process.env.SITE_URL || "https://www.agynamix.de";
 
@@ -18,6 +18,11 @@ export default defineConfig({
     sitemap({
       filter: (page) => !/^\/(?:de\/)?404(?:\/|\.html)?$/.test(new URL(page).pathname),
     }),
+    // To restore the dialog, uncomment the integration, the CookieConsentInit
+    // import and component in common-layout.astro, and the button in Footer.astro.
+    // Remove the cc_cookie deletion from clearRetiredCookies in language-cookie.ts
+    // so the restored dialog can keep its settings. Update the privacy notice.
+    /*
     cookieconsent({
       guiOptions: {
         consentModal: {
@@ -107,6 +112,7 @@ export default defineConfig({
         },
       },
     }),
+    */
   ],
 
   vite: {

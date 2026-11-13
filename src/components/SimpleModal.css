@@ -1,19 +1,24 @@
-.simple-modal-wrap {
+.simple-modal-wrap[open] {
   display: flex;
   align-items: center;
   justify-content: center;
   position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   padding: 1rem;
   background-color: rgba(0, 0, 0, 0.7);
-  z-index: 9999;
   opacity: 1;
   animation: show .5s ease;
   overflow-x: hidden;
   overflow-y: auto;  
+}
+
+.simple-modal-wrap::backdrop {
+  background: transparent;
 }
 
 .simple-modal {
@@ -30,8 +35,12 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  outline: 0;
   box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.2);
+}
+
+.simple-modal-button:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: -3px;
 }
 
 .simple-modal-button:before, .simple-modal-button:after {

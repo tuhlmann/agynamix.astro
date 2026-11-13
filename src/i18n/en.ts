@@ -8,13 +8,20 @@ export const en: Record<string, string> = {
   "nav.about": "About",
 
   "a11y.openMainMenu": "Open main menu",
-  "a11y.switchToGerman": "Switch to German",
-  "a11y.switchToEnglish": "Switch to English",
+  "a11y.mainMenu": "Main menu",
+  "a11y.closeMainMenu": "Close main menu",
+
+  "language.label": "Language",
+  "language.remember": "Remember my language for 30 days",
+  "language.privacy": "Privacy information",
 
   "story.recommendations": "Recommendations",
   "story.showMore": "Show More",
   "story.showLess": "Show Less",
 
+  "video.title": "Introduction video",
+  "video.play": "Play introduction video",
+  "video.close": "Close video",
   "video.unsupported": "Sorry, your browser doesn't support embedded videos.",
 
   "footer.footer": "Footer",

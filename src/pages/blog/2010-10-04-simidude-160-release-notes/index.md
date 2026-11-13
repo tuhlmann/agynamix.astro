@@ -21,7 +21,6 @@ layout: ../../../layouts/blog-post.astro
 
 Finally!
 
-[![](http://www.agynamix.de/wp-content/uploads/2010/10/waterfall-212x300.jpg "Waterfall in Sequoia NP")](http://www.agynamix.de/wp-content/uploads/2010/10/waterfall.jpg)
 
 Today I'm excited to release a new version of Simidude with some cool new features.
 

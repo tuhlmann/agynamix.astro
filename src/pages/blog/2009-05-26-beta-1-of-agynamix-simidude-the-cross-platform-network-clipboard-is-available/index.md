@@ -9,8 +9,7 @@ tags:
   - newsletter
 categories: []
 description: null
-banner: >-
-  /assets/blog/2009-05-26-beta-1-of-agynamix-simidude-the-cross-platform-network-clipboard-is-available/banner.jpg
+banner: /assets/blog/2009-11-18-avg-reports-false-positives-for-simidude/banner.jpg
 bannerCredit: Photo by Torsten Uhlmann
 layout: ../../../layouts/blog-post.astro
 ---

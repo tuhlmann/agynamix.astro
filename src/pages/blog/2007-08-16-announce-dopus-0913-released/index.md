@@ -8,7 +8,7 @@ tags:
   - programming
 categories: []
 description: null
-banner: /assets/blog/2007-08-16-announce-dopus-0913-released/banner.jpg
+banner: /assets/blog/2009-11-18-avg-reports-false-positives-for-simidude/banner.jpg
 bannerCredit: Photo by Torsten Uhlmann
 layout: ../../../layouts/blog-post.astro
 ---

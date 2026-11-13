@@ -12,11 +12,9 @@ bannerCredit: Photo by Torsten Uhlmann
 layout: ../../../layouts/blog-post.astro
 ---
 
-Using Wordpress 2 as our blogging tool, I'd like to be able to set up MS Live Writer in a way that it can upload images to Wordpress' upload directory via FTP. This is a test for this: [](http://blog.agynamix.de/wp-content/uploads/ImageswithWindowsLiveWriter_F340/Sonnenuntergang1.jpg)[](http://blog.agynamix.de/wp-content/uploads/ImageswithWindowsLiveWriter_F340/Sonnenuntergang9.jpg)
+Using Wordpress 2 as our blogging tool, I'd like to be able to set up MS Live Writer in a way that it can upload images to Wordpress' upload directory via FTP.
 
-![](http://blog.agynamix.de/wp-content/uploads/ImageswithWindowsLiveWriter_F340/Sonnenuntergang_thumb7.jpg)
-
-Wow, it seems to work... To make this entry at least a tiny bit useful, I should probably write about the settings I've used:
+The upload test worked. To make this entry at least a tiny bit useful, I should probably write about the settings I've used:
 
 -   I choose Weblog =&gt; Edit Weblog Setttings and clicked "Upload images to an FTP server".
 -   There you enter the address of your ftp server (probably the same as your blog's address, www.agynamix.de in my case), username and password.

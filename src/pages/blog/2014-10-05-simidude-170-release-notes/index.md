@@ -9,7 +9,7 @@ tags:
   - simidude
 categories: []
 description: null
-banner: /assets/blog/2014-10-05-simidude-170-release-notes/banner.jpg
+banner: /assets/blog/2009-11-18-avg-reports-false-positives-for-simidude/banner.jpg
 bannerCredit: Photo by Torsten Uhlmann
 layout: ../../../layouts/blog-post.astro
 ---

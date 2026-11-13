@@ -23,6 +23,17 @@ export function stripTrailingSlash(pathname: string): string {
   return pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 }
 
+const englishHomeOverride = { name: "lang", value: "en" };
+
+export function localizedHomeHref(lang: Locale): string {
+  // An explicit English home link bypasses the saved-language redirect.
+  return lang === "en" ? `/?${englishHomeOverride.name}=${englishHomeOverride.value}` : "/de/";
+}
+
+export function isExplicitEnglishHome(url: URL): boolean {
+  return url.pathname === "/" && url.searchParams.get(englishHomeOverride.name) === englishHomeOverride.value;
+}
+
 export function withLangPrefix(lang: Locale, href: string): string {
   if (!href.startsWith("/")) return href;
   if (isExternal(href) || isSpecialScheme(href)) return href;
@@ -51,48 +62,24 @@ const DE_ALLOWLIST = new Set<string>([
   "/de/privacy-policy",
 ]);
 
-export function toggleLocalePath(currentPathname: string): { href: string; lang: Locale } {
-  const pathname = stripTrailingSlash(currentPathname || "/");
-
-  const isContentRoute =
-    pathname === "/blog" ||
-    pathname.startsWith("/blog/") ||
-    pathname === "/tags" ||
-    pathname.startsWith("/tags/") ||
-    pathname === "/de/blog" ||
-    pathname.startsWith("/de/blog/") ||
-    pathname === "/de/tags" ||
-    pathname.startsWith("/de/tags/");
-
-  if (isContentRoute) {
-    const isDe = pathname === "/de" || pathname.startsWith("/de/");
-    if (isDe) {
-      const english = pathname === "/de" ? "/" : pathname.slice(3) || "/";
-      return { href: english === "" ? "/" : english, lang: "en" };
-    }
-    const german = pathname === "/" ? "/de/" : `/de${pathname}`;
-    return { href: german, lang: "de" };
-  }
-
-  const isDe = pathname === "/de" || pathname.startsWith("/de/");
-  if (isDe) {
-    const english = pathname === "/de" ? "/" : pathname.slice(3) || "/";
-    return { href: english === "" ? "/" : english, lang: "en" };
-  }
-
-  const german = pathname === "/" ? "/de/" : `/de${pathname}`;
-  if (!DE_ALLOWLIST.has(german)) {
-    return { href: "/de/", lang: "de" };
-  }
-  return { href: german, lang: "de" };
+export function localeAlternates(pathname: string): { enPath: string; dePath: string } {
+  const enPath = withLangPrefix("en", stripTrailingSlash(pathname || "/"));
+  return { enPath, dePath: withLangPrefix("de", enPath) };
 }
 
-export function localeAlternates(pathname: string): { enPath: string; dePath: string } | null {
-  const p = stripTrailingSlash(pathname || "/");
-  if (isBlogPath(p)) return null;
+export function hasLocaleEquivalent(enPath: string, germanBlogPosts: ReadonlySet<string>): boolean {
+  return (
+    DE_ALLOWLIST.has(withLangPrefix("de", enPath)) ||
+    enPath === "/blog" ||
+    enPath === "/tags" ||
+    enPath.startsWith("/tags/") ||
+    germanBlogPosts.has(enPath)
+  );
+}
 
-  const isDe = p === "/de" || p.startsWith("/de/");
-  const enPath = isDe ? (p === "/de" ? "/" : p.slice(3) || "/") : p || "/";
-  const dePath = enPath === "/" ? "/de/" : `/de${enPath}`;
-  return { enPath, dePath };
+export function germanFallbackHref(enPath: string, germanBlogPosts: ReadonlySet<string>): string {
+  if (!enPath.startsWith("/blog/")) return localizedHomeHref("de");
+
+  const parent = enPath.slice(0, enPath.lastIndexOf("/"));
+  return withLangPrefix("de", germanBlogPosts.has(parent) ? parent : "/blog");
 }

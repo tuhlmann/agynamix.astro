@@ -7,7 +7,7 @@ tags:
   - business
 categories: []
 description: null
-banner: /assets/blog/2006-11-24-dopus-091-is-out/banner.jpg
+banner: /assets/blog/2009-11-18-avg-reports-false-positives-for-simidude/banner.jpg
 bannerCredit: Photo by Torsten Uhlmann
 layout: ../../../layouts/blog-post.astro
 ---

@@ -1,235 +1,137 @@
-import { createSignal, Show } from "solid-js"
-import type { JSX } from "solid-js"
+import { createSignal, For, onCleanup, onMount } from "solid-js"
 import classNames from "classnames"
 import type { Locale } from "../i18n/types"
 import { t } from "../i18n/t"
-import { toggleLocalePath, withLangPrefix } from "../i18n/routes"
-import FlagDE from "../blocks/FlagDE"
-import FlagUS from "../blocks/FlagUS"
+import { localizedHomeHref, withLangPrefix } from "../i18n/routes"
+import LanguageSwitcher from "./LanguageSwitcher"
 
 interface Props {
   activePage: string
-  lang?: "en" | "de"
+  lang?: Locale
+  alternateLanguageHref: string
+  hasLanguageEquivalent: boolean
 }
 
-const activeCls = "border-[color:var(--hover-dark)] text-gray-900"
-const inactiveCls = "border-transparent text-gray-500 hover:border-[color:var(--hover-light)] hover:text-gray-700"
+const navigationPages = ["consulting", "clients", "products", "blog", "about"] as const
 
-const activeMobCls = "border-indigo-500 text-indigo-500"
-const inactiveMobCls = "border-transparent text-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800"
-
-// Does not work, probably when rendered on server
-// function ifPath(p: string, ifTrue: string, ifFalse: string): string {
-//   return window.location.pathname.indexOf(p) > -1 ? ifTrue : ifFalse
-// }
+const linkStyles = {
+  desktop: {
+    base: "inline-flex items-center px-1 pt-1 border-b-2",
+    active: "border-[color:var(--hover-dark)] text-gray-900",
+    inactive: "border-transparent text-gray-500 hover:border-[color:var(--hover-light)] hover:text-gray-700",
+  },
+  mobile: {
+    base: "block pl-3 pr-4 py-2 border-l-4",
+    active: "border-indigo-500 text-indigo-500",
+    inactive: "border-transparent text-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800",
+  },
+}
 
 export default function Header(props: Props) {
-  const [mmOpen, setMmOpen] = createSignal(false)
+  const [menuOpen, setMenuOpen] = createSignal(false)
+  let mobileMenu!: HTMLDialogElement
+  let menuTrigger!: HTMLButtonElement
+  let desktopLinks!: HTMLDivElement
 
   const currentLang = (): Locale => props.lang ?? "en"
+  const openMobileMenu = () => {
+    menuTrigger.focus()
+    mobileMenu.showModal()
+    setMenuOpen(true)
+  }
 
-  const navHref = (href: string) => withLangPrefix(currentLang(), href)
-
-  const computeToggle = (): { href: string; lang: Locale } => {
-    if (typeof window === "undefined") {
-      return { href: currentLang() === "de" ? "/" : "/de/", lang: currentLang() === "de" ? "en" : "de" }
+  onMount(() => {
+    // Match Tailwind's sm breakpoint, where desktop navigation takes over.
+    const desktop = window.matchMedia("(min-width: 40rem)")
+    const closeMobileMenu = (event: MediaQueryListEvent) => {
+      if (!event.matches || !mobileMenu.open) return
+      mobileMenu.close()
+      const activeLink = desktopLinks.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
+      const focusTarget = activeLink ?? desktopLinks.querySelector("a")
+      focusTarget?.focus()
     }
-    return toggleLocalePath(window.location.pathname)
-  }
+    desktop.addEventListener("change", closeMobileMenu)
+    onCleanup(() => desktop.removeEventListener("change", closeMobileMenu))
+  })
 
-  const setLangCookie = (lang: Locale) => {
-    if (typeof document === "undefined") return
-    const secure = typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : ""
-    document.cookie = `preferred-lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
-  }
-
-  const onToggleLanguage: JSX.EventHandlerUnion<HTMLAnchorElement, MouseEvent> = e => {
-    e.preventDefault()
-    const next = computeToggle()
-    setLangCookie(next.lang)
-    if (typeof window !== "undefined") {
-      window.location.assign(next.href)
-    }
-  }
-
-  const Flag = () => {
-    const isDe = currentLang() === "de"
-    const label = isDe ? t("de", "a11y.switchToEnglish") : t("en", "a11y.switchToGerman")
-    const href = typeof window === "undefined" ? (isDe ? "/" : "/de/") : computeToggle().href
-    return (
-      <a
-        href={href}
-        class="inline-flex items-center justify-center rounded-md border border-transparent text-gray-500 hover:text-gray-700 hover:border-[color:var(--hover-light)] px-2 py-1"
-        aria-label={label}
-        title={label}
-        onClick={onToggleLanguage}
-      >
-        <span class="sr-only">{label}</span>
-        {isDe ? (
-          <FlagUS aria-hidden="true" />
-        ) : (
-          <FlagDE aria-hidden="true" />
-        )}
-      </a>
-    )
-  }
+  const NavigationLinks = (linkProps: { variant: keyof typeof linkStyles }) => (
+    <For each={navigationPages}>
+      {page => {
+        const isActive = () => props.activePage === page
+        const styles = linkStyles[linkProps.variant]
+        return (
+          <a
+            href={withLangPrefix(currentLang(), `/${page}`)}
+            class={classNames(styles.base, isActive() ? styles.active : styles.inactive)}
+            aria-current={isActive() ? "page" : undefined}
+          >
+            {t(currentLang(), `nav.${page}`)}
+          </a>
+        )
+      }}
+    </For>
+  )
 
   return (
     <nav class="pt-7">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
-          <a class="flex-shrink-0 flex items-center" href={navHref("/")}>
-            <img class="max-w-[200px] h-auto" src="/images/logo.png" alt="AGYNAMIX Torsten Uhlmann" />
+          <a class="flex min-w-0 items-center" href={localizedHomeHref(currentLang())}>
+            <img class="h-auto w-full max-w-[200px]" src="/images/logo.png" alt="AGYNAMIX Torsten Uhlmann" />
           </a>
           <div class={classNames("flex", props.activePage)}>
-            <div class="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8 text-sm md:text-base font-medium">
-              <a
-                href={navHref("/consulting")}
-                class={classNames(
-                  "inline-flex items-center px-1 pt-1 border-b-2",
-                  props.activePage === "consulting" ? activeCls : inactiveCls,
-                )}
-                aria-current="page"
-              >
-                {t(currentLang(), "nav.consulting")}
-              </a>
-
-              <a
-                href={navHref("/clients")}
-                class={classNames(
-                  "inline-flex items-center px-1 pt-1 border-b-2",
-                  props.activePage === "clients" ? activeCls : inactiveCls,
-                )}
-              >
-                {t(currentLang(), "nav.clients")}
-              </a>
-
-              <a
-                href={navHref("/products")}
-                class={classNames(
-                  "inline-flex items-center px-1 pt-1 border-b-2",
-                  props.activePage === "products" ? activeCls : inactiveCls,
-                )}
-              >
-                {t(currentLang(), "nav.products")}
-              </a>
-
-              <a
-                href={navHref("/blog")}
-                class={classNames(
-                  "inline-flex items-center px-1 pt-1 border-b-2",
-                  props.activePage === "blog" ? activeCls : inactiveCls,
-                )}
-              >
-                {t(currentLang(), "nav.blog")}
-              </a>
-
-              <a
-                href={navHref("/about")}
-                class={classNames(
-                  "inline-flex items-center px-1 pt-1 border-b-2",
-                  props.activePage === "about" ? activeCls : inactiveCls,
-                )}
-              >
-                {t(currentLang(), "nav.about")}
-              </a>
+            <div ref={desktopLinks} class="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8 text-sm md:text-base font-medium">
+              <NavigationLinks variant="desktop" />
             </div>
           </div>
-          <div class="-mr-2 flex items-center gap-3">
-            <div class="hidden sm:flex">
-              <Flag />
-            </div>
-            <div class="flex items-center sm:hidden">
-              <Flag />
-              {/* <!-- Mobile menu button --> */}
-              <button
-                type="button"
-                class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 z-20"
-                aria-controls="mobile-menu"
-                aria-expanded="false"
-                onClick={() => setMmOpen(v => !v)}
-              >
-                <span class="sr-only">{t(currentLang(), "a11y.openMainMenu")}</span>
-                <svg
-                  class="h-6 w-6"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  {mmOpen() ? (
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                  ) : (
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                  )}
-                </svg>
-              </button>
-            </div>
+          <div class="-mr-2 flex shrink-0 items-center gap-3">
+            <LanguageSwitcher
+              lang={currentLang()}
+              alternateHref={props.alternateLanguageHref}
+              hasEquivalent={props.hasLanguageEquivalent}
+            />
+            <button
+              ref={menuTrigger}
+              type="button"
+              class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500 sm:hidden"
+              aria-controls="mobile-menu"
+              aria-expanded={menuOpen()}
+              aria-haspopup="dialog"
+              aria-label={t(currentLang(), "a11y.openMainMenu")}
+              onClick={openMobileMenu}
+            >
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* <!-- Mobile menu, show/hide based on menu state. --> */}
-      <Show when={mmOpen()}>
-        <div
-          class="sm:hidden absolute w-screen h-screen flex justify-center items-center text-center top-0 bg-[#061324] z-10"
-          id="mobile-menu"
+      <dialog
+        ref={mobileMenu}
+        id="mobile-menu"
+        class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-auto bg-[#061324] text-center"
+        aria-label={t(currentLang(), "a11y.mainMenu")}
+        on:close={() => setMenuOpen(false)}
+      >
+        <button
+          type="button"
+          class="absolute right-2 top-2 p-2 rounded-md text-gray-200 focus-visible:ring-2 focus-visible:ring-indigo-400"
+          aria-label={t(currentLang(), "a11y.closeMainMenu")}
+          autofocus
+          onClick={() => mobileMenu.close()}
         >
-          <div class="pt-2 pb-3 space-y-1 text-xl font-medium">
-            <a
-              href={navHref("/consulting")}
-              class={classNames(
-                "block pl-3 pr-4 py-2 border-l-4",
-                props.activePage === "consulting" ? activeMobCls : inactiveMobCls,
-              )}
-              aria-current="page"
-            >
-              {t(currentLang(), "nav.consulting")}
-            </a>
-
-            <a
-              href={navHref("/clients")}
-              class={classNames(
-                "block pl-3 pr-4 py-2 border-l-4",
-                props.activePage === "clients" ? activeMobCls : inactiveMobCls,
-              )}
-            >
-              {t(currentLang(), "nav.clients")}
-            </a>
-
-            <a
-              href={navHref("/products")}
-              class={classNames(
-                "block pl-3 pr-4 py-2 border-l-4",
-                props.activePage === "products" ? activeMobCls : inactiveMobCls,
-              )}
-            >
-              {t(currentLang(), "nav.products")}
-            </a>
-
-            <a
-              href={navHref("/blog")}
-              class={classNames(
-                "block pl-3 pr-4 py-2 border-l-4",
-                props.activePage === "blog" ? activeMobCls : inactiveMobCls,
-              )}
-            >
-              {t(currentLang(), "nav.blog")}
-            </a>
-
-            <a
-              href={navHref("/about")}
-              class={classNames(
-                "block pl-3 pr-4 py-2 border-l-4",
-                props.activePage === "about" ? activeMobCls : inactiveMobCls,
-              )}
-            >
-              {t(currentLang(), "nav.about")}
-            </a>
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="flex min-h-full flex-col items-center px-12 py-3">
+          <div class="my-auto space-y-1 text-xl font-medium">
+            <NavigationLinks variant="mobile" />
           </div>
         </div>
-      </Show>
+      </dialog>
     </nav>
   )
 }

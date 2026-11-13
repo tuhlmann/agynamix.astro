@@ -9,18 +9,18 @@ export function LandingInteractiveImage(props: { lang?: Locale }) {
 
   const lang: Locale = props.lang ?? "en"
 
-  const handlePlayClicked = (): void => {
-    setShowModal(v => !v)
-  }
-
   return (
     <>
       <div class="relative self-center">
         <img class="landing-image max-h-[70vh]" src="/images/torsten_portrait.jpg" alt="Torsten Uhlmann" />
-        <PlayIcon onClick={handlePlayClicked} />
+        <PlayIcon label={t(lang, "video.play")} onClick={() => setShowModal(true)} />
       </div>
       <Show when={showModal()}>
-        <SimpleModal onCloseRequest={() => setShowModal(false)}>
+        <SimpleModal
+          label={t(lang, "video.title")}
+          closeLabel={t(lang, "video.close")}
+          onCloseRequest={() => setShowModal(false)}
+        >
           <div class="p-0">
             <video class="block max-w-full h-auto" controls autoplay>
               <source src="/media/Intro_Torsten_Uhlmann.mp4" type="video/mp4" />

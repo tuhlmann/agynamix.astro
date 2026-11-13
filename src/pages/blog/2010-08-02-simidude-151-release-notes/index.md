@@ -16,7 +16,7 @@ bannerCredit: Photo by Torsten Uhlmann
 layout: ../../../layouts/blog-post.astro
 ---
 
-Hi everybody! [![Sequoia Bear](http://www.agynamix.de/wp-content/uploads/2010/08/Sequoia_Bear.jpg "Sequoia Bear")](http://www.agynamix.de/wp-content/uploads/2010/08/Sequoia_Bear.jpg) I finally released version 1.5.1 of Simidude. This is mainly a bug fix version that improves upon version 1.5.0:
+Hi everybody! I finally released version 1.5.1 of Simidude. This is mainly a bug fix version that improves upon version 1.5.0:
 
 -   **Bug Fix:** I tried to improve the way Simidude finds its own IP address.
 -   **Bug Fix:** Some people experienced creashes on older versions of Ubuntu

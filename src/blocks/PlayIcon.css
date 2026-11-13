@@ -1,22 +1,25 @@
 .play-icon {
-	width: 40px;
-    fill-opacity: 1;
-    stroke-width: 0;
-    stroke: rgba(255, 255, 255, 1);
-    stroke-opacity: 1;
-		cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 .play-icon-svg {
-	stroke-width: 0;	
-  position: absolute;
-  top: calc(50% - 40px);
-  left: calc(50% - 40px);
+  display: block;
   opacity: 0.2;
 }
 
-.play-icon-svg:hover {
-	fill: #fff;
+.play-icon:hover .play-icon-svg,
+.play-icon:focus-visible .play-icon-svg {
+  fill: #fff;
   opacity: 0.9;
 }
 
+.play-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #111827;
+}

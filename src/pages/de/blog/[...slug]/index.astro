@@ -1,10 +1,8 @@
 ---
-import type { MarkdownFrontmatter } from "~/utils/prepare-story-data";
+import { mirroredBlogPosts } from "~/i18n/blog-posts";
 
 export async function getStaticPaths() {
-  const allPosts = Object.values(
-    import.meta.glob("../../../blog/**/index.md", { eager: true }),
-  ) as any[];
+  const allPosts = await Promise.all(Object.values(mirroredBlogPosts).map(load => load()));
 
   return allPosts
     .filter((p) => (p.url ?? "").startsWith("/blog/"))
@@ -18,7 +16,8 @@ export async function getStaticPaths() {
     });
 }
 
-const { post } = Astro.props as { post: any };
+type Props = Awaited<ReturnType<typeof getStaticPaths>>[number]["props"];
+const { post } = Astro.props;
 ---
 
 <post.Content />

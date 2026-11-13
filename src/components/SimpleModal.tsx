@@ -1,50 +1,39 @@
-import { createEffect, onCleanup } from "solid-js"
+import { onMount } from "solid-js"
+import type { JSX } from "solid-js"
 import "./SimpleModal.css"
 
 interface Props {
   onCloseRequest: () => void
-  children: any
-}
-
-function handleKeyUp(onCloseRequest: () => void) {
-  return function (e: KeyboardEvent): void {
-    const keys: any = {
-      27: () => {
-        e.preventDefault()
-        onCloseRequest()
-        window.removeEventListener("keyup", handleKeyUp(onCloseRequest), false)
-      },
-    }
-
-    if (keys[e.keyCode]) {
-      keys[e.keyCode]()
-    }
-  }
-}
-
-function clickOutside(element: Element, accessor: () => any): void {
-  const onClick = (e: any): void => !element.contains(e.target) && accessor()?.()
-  document.body.addEventListener("click", onClick)
-
-  onCleanup(() => document.body.removeEventListener("click", onClick))
+  label: string
+  closeLabel: string
+  children: JSX.Element
 }
 
 export function SimpleModal(props: Props) {
-  createEffect(() => {
-    window.addEventListener("keyup", handleKeyUp(props.onCloseRequest), false)
-  })
-
-  onCleanup(() => {
-    window.removeEventListener("keyup", handleKeyUp(props.onCloseRequest), false)
-  })
+  let dialog!: HTMLDialogElement
+  onMount(() => dialog.showModal())
 
   return (
-    <div class="simple-modal-wrap">
-      <div class="simple-modal bg-white w-full sm:max-w-[500px]" use:clickOutside={() => props.onCloseRequest()}>
+    <dialog
+      ref={dialog}
+      class="simple-modal-wrap"
+      aria-label={props.label}
+      on:close={() => props.onCloseRequest()}
+      onClick={event => {
+        if (event.target === event.currentTarget) dialog.close()
+      }}
+    >
+      <div class="simple-modal bg-white w-full sm:max-w-[500px]">
         <div>{props.children}</div>
       </div>
 
-      <button type="button" class="simple-modal-button" onClick={() => props.onCloseRequest()} />
-    </div>
+      <button
+        type="button"
+        class="simple-modal-button"
+        aria-label={props.closeLabel}
+        autofocus
+        onClick={() => dialog.close()}
+      />
+    </dialog>
   )
 }

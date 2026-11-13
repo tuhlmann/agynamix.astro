@@ -8,13 +8,20 @@ export const de: Record<string, string> = {
   "nav.about": "Über mich",
 
   "a11y.openMainMenu": "Hauptmenü öffnen",
-  "a11y.switchToGerman": "Zur deutschen Version wechseln",
-  "a11y.switchToEnglish": "Zur englischen Version wechseln",
+  "a11y.mainMenu": "Hauptmenü",
+  "a11y.closeMainMenu": "Hauptmenü schließen",
+
+  "language.label": "Sprache",
+  "language.remember": "Sprache 30 Tage merken",
+  "language.privacy": "Datenschutzhinweise",
 
   "story.recommendations": "Empfehlungen",
   "story.showMore": "Mehr anzeigen",
   "story.showLess": "Weniger anzeigen",
 
+  "video.title": "Vorstellungsvideo",
+  "video.play": "Vorstellungsvideo abspielen",
+  "video.close": "Video schließen",
   "video.unsupported": "Sorry, dein Browser unterstützt keine eingebetteten Videos.",
 
   "footer.footer": "Fußbereich",
