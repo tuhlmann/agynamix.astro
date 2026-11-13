@@ -1,4 +1,5 @@
 /* eslint-disable max-len */
+import invoicerLogo from "../images/products/invoicer-logo.svg";
 import {
   prepareData,
   sortByDate,
@@ -11,7 +12,7 @@ export default (
     {
       position: "Invoicer",
       client: "AGYNAMIX",
-      logo: "/images/products/invoicer_logo.png",
+      logo: invoicerLogo.src,
       start: "2025-10-01",
       link: "https://invoicer.agynamix.de",
       tags: ["Kotlin", "Jetpack Compose", "SQLite", "GoBD"],
