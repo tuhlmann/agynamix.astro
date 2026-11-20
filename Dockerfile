@@ -9,7 +9,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine AS runtime
+FROM nginx:1.31.9-alpine AS runtime
 
 # Copy custom nginx configuration
 COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
