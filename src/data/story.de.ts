@@ -14,7 +14,7 @@ export default (
       client: "AGYNAMIX",
       logo: invoicerLogo.src,
       start: "2025-10-01",
-      link: "https://invoicer.agynamix.de",
+      link: "https://www.invoicer-studio.de",
       tags: ["Kotlin", "Jetpack Compose", "SQLite", "GoBD"],
       categories: [AllowedCategories.Product, AllowedCategories.Resume],
       short:

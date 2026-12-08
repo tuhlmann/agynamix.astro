@@ -26,7 +26,7 @@ The Story Arc (Context):
 Write a blog post about my experiencee with using AI for development of my Kotlin / Jetpack Compose Desktop invoicing application called "AGYNAMIX Invoicer".
 The application is cross platform, running on Windows, Mac & Linux, it is aimed towards freelancers (includes time tracking and creating invoices from timesheets) and small companies and aims to be GoBD compliant (GoBD are the german tax compliance regulations). Our main selling points are: 100% offline first. No subscription. No cloud. You own the software. Tailored for small companies.
 We are currently in pre-relase phase. The prices mentioned on the website will go up eventually. In addition, anyone providing real feedback (feature requests and bug reports) will be elligible for a one free year license once we go live.
-Please add a plug to https://invoicer.agynamix.de towards the beginning and end of the text to lead users to the website.
+Please add a plug to https://www.invoicer-studio.de towards the beginning and end of the text to lead users to the website.
 Please add some slight humor to the post.
 Please see https://agynamix.de/blog for my past blog posts and try to emulate my style.
 Here are the bullet points I noted down that I want you to formulate a post around:

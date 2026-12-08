@@ -16,7 +16,7 @@ layout: ../../../layouts/blog-post.astro
 
 # Building AGYNAMIX Invoicer: My Journey with AI-Assisted Development
 
-When I embarked on creating [AGYNAMIX Invoicer](https://invoicer.agynamix.de), my cross-platform invoicing application for freelancers and small businesses, I didn't expect to transition from being primarily a developer to something resembling a product manager, architect, and tester all rolled into one. Yet that's precisely what happened as I incorporated AI into my development workflow.
+When I embarked on creating [AGYNAMIX Invoicer](https://www.invoicer-studio.de), my cross-platform invoicing application for freelancers and small businesses, I didn't expect to transition from being primarily a developer to something resembling a product manager, architect, and tester all rolled into one. Yet that's precisely what happened as I incorporated AI into my development workflow.
 
 For those unfamiliar, AGYNAMIX Invoicer is a Kotlin/Jetpack Compose Desktop application that runs natively on Windows, Mac, and Linux. It's built for freelancers who need time tracking and invoice generation from timesheets, as well as small companies requiring GoBD compliance (the German tax regulations that make accountants wake up in cold sweats). Our philosophy is refreshingly simple: 100% offline-first, no subscription, no cloud—you own the software outright. We're currently in pre-release, with prices that will eventually increase, but early adopters who provide meaningful feedback will receive a free one-year license once we go live.
 
@@ -140,11 +140,11 @@ These practices have helped me build AGYNAMIX Invoicer more efficiently than I c
 
 ## Where We Stand Now
 
-[AGYNAMIX Invoicer](https://invoicer.agynamix.de) is progressing nicely toward a full release. The application offers comprehensive time tracking, invoice generation, client management, and GoBD compliance—all in a native desktop application that respects your privacy and doesn't require internet connectivity to function.
+[AGYNAMIX Invoicer](https://www.invoicer-studio.de) is progressing nicely toward a full release. The application offers comprehensive time tracking, invoice generation, client management, and GoBD compliance—all in a native desktop application that respects your privacy and doesn't require internet connectivity to function.
 
 The development process has been a fascinating journey that's changed how I build software. Working with AI feels like having a talented but somewhat unpredictable pair programmer—one who occasionally has brilliant insights and occasionally tries to use a hammer to insert a screw.
 
-If you're interested in trying AGYNAMIX Invoicer or providing feedback that could earn you a free one-year license, visit [https://invoicer.agynamix.de](https://invoicer.agynamix.de). And if you're a developer thinking about incorporating AI into your workflow, I hope my experiences help you avoid some of the pitfalls and capitalize on the genuine advantages these tools can offer.
+If you're interested in trying AGYNAMIX Invoicer or providing feedback that could earn you a free one-year license, visit [https://www.invoicer-studio.de](https://www.invoicer-studio.de). And if you're a developer thinking about incorporating AI into your workflow, I hope my experiences help you avoid some of the pitfalls and capitalize on the genuine advantages these tools can offer.
 
 Just remember: the AI is not the developer—you are. It's a powerful tool, but the vision, judgment, and responsibility remain yours. 
 

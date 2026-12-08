@@ -15,7 +15,7 @@ bannerCredit: Image created with Gemini
 layout: ../../../layouts/blog-post.astro
 ---
 
-I develop [AGYNAMIX Invoicer](https://invoicer.agynamix.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
+I develop [AGYNAMIX Invoicer](https://www.invoicer-studio.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
 
 Most conversations about AI in software still drift toward chatbots. That is understandable. Chat is easy to demo, easy to understand, and easy to turn into a screenshot with a friendly robot saying something suspiciously enthusiastic.
 
@@ -220,4 +220,4 @@ And frankly, if the best AI feature in an invoicing application is that the user
 
 ---
 
-I develop [AGYNAMIX Invoicer](https://invoicer.agynamix.de), a cross-platform invoicing application for freelancers and small businesses. It supports local-first workflows, structured invoicing, incoming document handling, and practical automation without forcing every business document through a cloud service. Download for free and check it out.
+I develop [AGYNAMIX Invoicer](https://www.invoicer-studio.de), a cross-platform invoicing application for freelancers and small businesses. It supports local-first workflows, structured invoicing, incoming document handling, and practical automation without forcing every business document through a cloud service. Download for free and check it out.

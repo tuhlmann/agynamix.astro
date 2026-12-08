@@ -16,7 +16,7 @@ layout: ../../../layouts/blog-post.astro
 
 # A Retrospective on PDF Generation and E-Invoicing with FlyingSaucer 10
 
-I develop [AGYNAMIX Invoicer](https://invoicer.agynamix.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
+I develop [AGYNAMIX Invoicer](https://www.invoicer-studio.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
 
 ## The PDF/A-1B Challenge
 
@@ -173,6 +173,6 @@ Building the Invoicer application has been a challenging but rewarding experienc
 
 ---
 
-I develop [AGYNAMIX Invoicer](https://invoicer.agynamix.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
+I develop [AGYNAMIX Invoicer](https://www.invoicer-studio.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
 
 I used Mixtral 8x22B Instruct to transform my bullet notes into something readable, you can find the prompt I gave to several LLMs  [here](prompt).

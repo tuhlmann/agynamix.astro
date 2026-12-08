@@ -8,7 +8,7 @@ title: "Privacy Policy"
 
 [English version](#dsgvo_en)
 
-Diese Erklärung gilt für die Agynamix-Hauptwebsite unter agynamix.de und agynamix.com, jeweils einschließlich der www-Adresse. Für die Produktwebsite gilt die eigene [Datenschutzerklärung von AGYNAMIX Invoicer](https://invoicer.agynamix.de/privacy/).
+Diese Erklärung gilt für die Agynamix-Hauptwebsite unter agynamix.de und agynamix.com, jeweils einschließlich der www-Adresse. Für die Produktwebsite gilt die eigene [Datenschutzerklärung von AGYNAMIX Invoicer](https://www.invoicer-studio.de/privacy/).
 
 ## Verantwortlicher
 
@@ -68,7 +68,7 @@ Für die hier beschriebenen Vorgänge treffen wir keine automatisierten Entschei
 
 [Deutsche Fassung](#dsgvo_de)
 
-This policy applies to the main Agynamix website at agynamix.de and agynamix.com, including the www addresses of both domains. The product website has its own [AGYNAMIX Invoicer privacy policy](https://invoicer.agynamix.de/en/privacy/).
+This policy applies to the main Agynamix website at agynamix.de and agynamix.com, including the www addresses of both domains. The product website has its own [AGYNAMIX Invoicer privacy policy](https://www.invoicer-studio.de/en/privacy/).
 
 ## Controller
 

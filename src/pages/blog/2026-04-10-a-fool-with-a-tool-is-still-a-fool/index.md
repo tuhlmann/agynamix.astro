@@ -16,7 +16,7 @@ bannerCredit: Image created with AI
 layout: ../../../layouts/blog-post.astro
 ---
 
-I develop [AGYNAMIX Invoicer](https://invoicer.agynamix.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
+I develop [AGYNAMIX Invoicer](https://www.invoicer-studio.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
 
 Many years ago, a fellow developer dropped this phrase on me. I can't remember the exact occasion, but I remember being instantly offended. I took it personally instead of pausing to ask what exactly he meant. (Though, to be fair, surrounding yourself with developers smarter than you is always a solid strategy—it forces you to keep learning.)
 
@@ -44,7 +44,7 @@ Failing is part of the process. If you avoid failure, you will eventually avoid 
 
 Keep honing your skills, improve your craft, and embrace the new tools. But always stay in charge of the process.
 
-I develop [AGYNAMIX Invoicer](https://invoicer.agynamix.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
+I develop [AGYNAMIX Invoicer](https://www.invoicer-studio.de), a cross-platform invoicing application for freelancers and small businesses. It is currently in pre release. Download for free and check it out.
 
 ---
 
